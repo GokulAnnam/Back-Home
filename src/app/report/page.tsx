@@ -1,4 +1,5 @@
 
+
 'use client'
 
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -27,7 +28,7 @@ const reportFormSchema = z.object({
   lastSeenLat: z.number(),
   lastSeenLng: z.number(),
   description: z.string().max(500, "Description is too long.").optional(),
-  photo: z.instanceof(File).refine(file => file.size > 0, "A photo is required.").optional(),
+  photo: z.instanceof(File).optional(),
 })
 
 export default function ReportPage() {
@@ -49,15 +50,17 @@ export default function ReportPage() {
     const photoFile = form.watch('photo');
 
     useEffect(() => {
-        if (photoFile && photoFile.size > 0) {
-            const url = URL.createObjectURL(photoFile);
-            setPhotoUrl(url);
-            
-            // Cleanup function to revoke the object URL
-            return () => URL.revokeObjectURL(url);
-        } else {
-            setPhotoUrl(null);
+      let objectUrl: string | null = null;
+      if (photoFile && photoFile.size > 0) {
+        objectUrl = URL.createObjectURL(photoFile);
+        setPhotoUrl(objectUrl);
+      }
+  
+      return () => {
+        if (objectUrl) {
+          URL.revokeObjectURL(objectUrl);
         }
+      };
     }, [photoFile]);
 
 
@@ -68,6 +71,7 @@ export default function ReportPage() {
             description: `Thank you for submitting an alert for ${values.name}.`,
         })
         form.reset();
+        setPhotoUrl(null);
     }
 
     return (
@@ -174,8 +178,13 @@ export default function ReportPage() {
                         <Card>
                             <CardContent className="p-2 space-y-2">
                                 <div className="relative w-full h-48 rounded-lg bg-muted overflow-hidden">
-                                    <Image src="https://picsum.photos/seed/map/800/400" alt="Map" layout="fill" objectFit="cover" data-ai-hint="map satellite" />
-                                    <div className="absolute inset-0 flex items-center justify-center">
+                                     <iframe
+                                        className="w-full h-full border-0"
+                                        loading="lazy"
+                                        allowFullScreen
+                                        src={`https://www.google.com/maps/embed/v1/view?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&center=${form.watch('lastSeenLat')},${form.watch('lastSeenLng')}&zoom=14`}>
+                                    </iframe>
+                                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                         <MapPin className="w-8 h-8 text-destructive drop-shadow-lg" />
                                     </div>
                                     <Button size="icon" variant="secondary" className="absolute top-2 right-2">

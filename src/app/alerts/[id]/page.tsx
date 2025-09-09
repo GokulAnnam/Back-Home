@@ -106,8 +106,13 @@ export default function AlertDetailsPage({ params }: { params: { id: string } })
                         </div>
                     </div>
                     <div className="relative w-full h-48 rounded-lg bg-muted overflow-hidden mt-3">
-                         <Image src={`https://picsum.photos/seed/${alert.id}-map/800/400`} alt="Map of last seen location" layout="fill" objectFit="cover" data-ai-hint="map satellite" />
-                        <div className="absolute inset-0 flex items-center justify-center">
+                         <iframe
+                            className="w-full h-full border-0"
+                            loading="lazy"
+                            allowFullScreen
+                            src={`https://www.google.com/maps/embed/v1/view?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&center=40.7128,-74.0060&zoom=14`}>
+                        </iframe>
+                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                             <MapPin className="w-8 h-8 text-destructive drop-shadow-lg" />
                         </div>
                     </div>
