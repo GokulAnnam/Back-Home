@@ -32,7 +32,7 @@ export default function ProfilePage() {
                 <CardHeader className="p-6">
                     <div className="flex items-center gap-4">
                         <Avatar className="w-20 h-20 border-2 border-primary">
-                            <AvatarImage src="https://picsum.photos/200/200" alt="Gokul Annam" data-ai-hint="person avatar" />
+                            <AvatarImage src="https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxza3l8ZW58MHx8fHwxNzU3NDQwMTYyfDA&ixlib=rb-4.1.0&q=80&w=1080" alt="Gokul Annam" data-ai-hint="sky" />
                             <AvatarFallback>GA</AvatarFallback>
                         </Avatar>
                         <div className="space-y-1">
