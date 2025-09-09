@@ -1,3 +1,4 @@
+
 'use client';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -31,13 +32,13 @@ export default function ProfilePage() {
                 <CardHeader className="p-6">
                     <div className="flex items-center gap-4">
                         <Avatar className="w-20 h-20 border-2 border-primary">
-                            <AvatarImage src="https://picsum.photos/200/200" alt="Alex Doe" data-ai-hint="person avatar" />
-                            <AvatarFallback>AD</AvatarFallback>
+                            <AvatarImage src="https://picsum.photos/200/200" alt="Gokul Annam" data-ai-hint="person avatar" />
+                            <AvatarFallback>GA</AvatarFallback>
                         </Avatar>
                         <div className="space-y-1">
-                            <CardTitle className="text-2xl font-headline">Alex Doe</CardTitle>
+                            <CardTitle className="text-2xl font-headline">Gokul Annam</CardTitle>
                             <CardDescription className="flex items-center gap-2">
-                                <Phone className="w-3 h-3"/> +1 (555) 123-4567
+                                <Phone className="w-3 h-3"/> +91 7093525818
                             </CardDescription>
                         </div>
                     </div>
