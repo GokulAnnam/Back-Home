@@ -12,12 +12,12 @@ const mockAlerts: Alert[] = [
   {
     id: "1",
     name: "Ramu",
-    age: 34,
+    age: 5,
     type: "Person",
     status: "Missing",
     imageUrl: "https://images.unsplash.com/photo-1581420289060-086e052094bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbWFsbCUyMGluZGlhbiUyMGtpZHxlbnwwfHx8fDE3NTc0MzU2NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "child portrait",
-    lastSeen: "Central Park, New York",
+    lastSeen: "Central Park, Visakhapatnam",
     timeSince: "2 hours",
   },
   {
