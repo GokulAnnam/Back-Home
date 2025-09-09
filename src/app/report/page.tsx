@@ -1,3 +1,4 @@
+
 'use client'
 
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -10,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
 import { Camera, Send, Upload, MapPin, LocateFixed } from "lucide-react"
-import { useRef, useState } from "react"
+import { useRef, useState, useEffect } from "react"
 import Image from "next/image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -32,6 +33,7 @@ const reportFormSchema = z.object({
 export default function ReportPage() {
     const { toast } = useToast()
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const [photoUrl, setPhotoUrl] = useState<string | null>(null);
 
     const form = useForm<z.infer<typeof reportFormSchema>>({
         resolver: zodResolver(reportFormSchema),
@@ -42,6 +44,19 @@ export default function ReportPage() {
             description: "",
         },
     })
+    
+    const photoFile = form.watch('photo');
+
+    useEffect(() => {
+        if (photoFile) {
+            const url = URL.createObjectURL(photoFile);
+            setPhotoUrl(url);
+            
+            return () => URL.revokeObjectURL(url);
+        }
+        setPhotoUrl(null);
+    }, [photoFile]);
+
 
     function onSubmit(values: z.infer<typeof reportFormSchema>) {
         console.log(values)
@@ -51,9 +66,6 @@ export default function ReportPage() {
         })
         form.reset();
     }
-    
-    const photoFile = form.watch('photo');
-    const photoUrl = photoFile ? URL.createObjectURL(photoFile) : null;
 
     return (
         <div className="space-y-6">
