@@ -45,8 +45,8 @@ const mockAlerts: Alert[] = [
 ];
 
 
-export default function AlertDetailsPage({ params }: { params: { id: string } }) {
-    const alert = mockAlerts.find(a => a.id === params.id);
+export default function AlertDetailsPage({ params: { id } }: { params: { id: string } }) {
+    const alert = mockAlerts.find(a => a.id === id);
 
     if (!alert) {
         return (
@@ -107,7 +107,7 @@ export default function AlertDetailsPage({ params }: { params: { id: string } })
                     </div>
                     <div className="relative w-full h-48 rounded-lg bg-muted overflow-hidden mt-3">
                          <Image
-                            src="https://images.unsplash.com/photo-1648194032362-7478955f1364?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z29vZ2xlJTIwbWFwcyUyMHZpZXd8ZW58MHx8fHwxNzU3NDM0Mzc2fDA&ixlib=rb-4.1.0&q=80&w=1080"
+                            src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXAlMjBpbWFnZXxlbnwwfHx8fDE3NTc0ODY5MDd8MA&ixlib=rb-4.1.0&q=80&w=1080"
                             alt="Map of last known location"
                             fill
                             className="object-cover"
