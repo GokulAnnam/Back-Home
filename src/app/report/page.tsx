@@ -28,7 +28,7 @@ const reportFormSchema = z.object({
   lastSeenLat: z.number(),
   lastSeenLng: z.number(),
   description: z.string().max(500, "Description is too long.").optional(),
-  photo: z.instanceof(File).optional(),
+  photo: z.any().optional(),
 })
 
 export default function ReportPage() {
@@ -50,7 +50,7 @@ export default function ReportPage() {
     const photoFile = form.watch('photo');
 
     useEffect(() => {
-        let objectUrl: string | null = null;
+        let objectUrl: string | undefined;
         if (photoFile && photoFile.size > 0) {
             objectUrl = URL.createObjectURL(photoFile);
             setPhotoUrl(objectUrl);
@@ -180,12 +180,13 @@ export default function ReportPage() {
                         <Card>
                             <CardContent className="p-2 space-y-2">
                                 <div className="relative w-full h-48 rounded-lg bg-muted overflow-hidden">
-                                     <iframe
-                                        className="w-full h-full border-0"
-                                        loading="lazy"
-                                        allowFullScreen
-                                        src={`https://www.google.com/maps/embed/v1/view?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&center=${form.watch('lastSeenLat')},${form.watch('lastSeenLng')}&zoom=14`}>
-                                    </iframe>
+                                     <Image 
+                                        src="https://picsum.photos/600/400?random=map"
+                                        alt="Satellite map view"
+                                        fill
+                                        className="object-cover"
+                                        data-ai-hint="satellite map"
+                                     />
                                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                                         <MapPin className="w-8 h-8 text-destructive drop-shadow-lg" />
                                     </div>
