@@ -35,10 +35,24 @@ export default function ReportPage() {
     const { toast } = useToast()
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+    const [isClient, setIsClient] = useState(false);
 
     const form = useForm<z.infer<typeof reportFormSchema>>({
         resolver: zodResolver(reportFormSchema),
         defaultValues: {
+            name: "",
+            // age will be set to an empty string for the input, but validated as a number.
+            age: undefined,
+            type: undefined,
+            lastSeenLat: 40.7128,
+            lastSeenLng: -74.0060,
+            description: "",
+        },
+    })
+
+    useEffect(() => {
+        setIsClient(true);
+        form.reset({
             name: "",
             age: undefined,
             type: undefined,
@@ -46,8 +60,8 @@ export default function ReportPage() {
             lastSeenLng: -74.0060,
             description: "",
             photo: undefined,
-        },
-    })
+        });
+    }, [form]);
     
     const photoFile = form.watch('photo');
 
@@ -76,6 +90,10 @@ export default function ReportPage() {
         })
         form.reset();
         setPhotoUrl(null);
+    }
+    
+    if (!isClient) {
+        return null;
     }
 
     return (
