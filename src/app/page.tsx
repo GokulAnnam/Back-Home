@@ -1,3 +1,66 @@
+import { AlertCard, type Alert } from "@/components/AlertCard";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+
+const mockAlerts: Alert[] = [
+  {
+    id: "1",
+    name: "John Doe",
+    age: 34,
+    type: "Person",
+    status: "Missing",
+    imageUrl: "https://picsum.photos/600/400?random=1",
+    imageHint: "man portrait",
+    lastSeen: "Central Park, New York",
+    timeSince: "2 hours",
+  },
+  {
+    id: "2",
+    name: "Buddy",
+    age: 5,
+    type: "Pet",
+    status: "Missing",
+    imageUrl: "https://picsum.photos/600/400?random=2",
+    imageHint: "golden retriever",
+    lastSeen: "Downtown, Los Angeles",
+    timeSince: "1 day",
+  },
+    {
+    id: "3",
+    name: "Jane Smith",
+    age: 28,
+    type: "Person",
+    status: "Missing",
+    imageUrl: "https://picsum.photos/600/400?random=3",
+    imageHint: "woman portrait",
+    lastSeen: "Near Golden Gate Bridge",
+    timeSince: "5 hours",
+  },
+];
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="space-y-6">
+      <div className="text-center space-y-2">
+        <h2 className="text-2xl font-bold font-headline">Welcome, Volunteer!</h2>
+        <p className="text-muted-foreground">Recent alerts in the community. Your help is invaluable.</p>
+      </div>
+
+      {mockAlerts.length > 0 ? (
+        <div className="grid grid-cols-1 gap-4">
+          {mockAlerts.map(alert => (
+            <AlertCard key={alert.id} alert={alert} />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-10 border-2 border-dashed rounded-lg">
+          <p className="text-muted-foreground">No active alerts right now.</p>
+          <p className="text-sm text-muted-foreground">You can be the first to report.</p>
+          <Button asChild variant="link" className="mt-2 text-accent">
+            <Link href="/report">Report a New Alert</Link>
+          </Button>
+        </div>
+      )}
+    </div>
+  );
 }
