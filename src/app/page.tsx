@@ -28,13 +28,13 @@ const mockAlerts: Alert[] = [
   },
     {
     id: "3",
-    name: "Jane Smith",
+    name: "Surayya",
     age: 28,
     type: "Person",
     status: "Missing",
     imageUrl: "https://images.unsplash.com/photo-1524081081171-7960da1de373?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBvbGQlMjBtYW58ZW58MHx8fHwxNzU3NDM2MTQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "older man",
-    lastSeen: "Near Golden Gate Bridge",
+    lastSeen: "RK Beach, Visakhapatnam",
     timeSince: "5 hours",
   },
 ];

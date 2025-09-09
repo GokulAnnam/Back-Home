@@ -33,7 +33,7 @@ const mockAlerts: Alert[] = [
   },
     {
     id: "3",
-    name: "Vamsi",
+    name: "Surayya",
     age: 28,
     type: "Person",
     status: "Missing",
