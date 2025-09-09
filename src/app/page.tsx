@@ -1,3 +1,4 @@
+
 import { AlertCard, type Alert } from "@/components/AlertCard";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -9,7 +10,7 @@ const mockAlerts: Alert[] = [
     age: 34,
     type: "Person",
     status: "Missing",
-    imageUrl: "https://images.unsplash.com/photo-1615109398623-88346a601842?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW58ZW58MHx8fHwxNzU3MzQ2NTQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageUrl: "https://images.unsplash.com/photo-1564564321837-a57b7070ac4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYW58ZW58MHx8fHwxNzU3MzQ2NTQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "man portrait",
     lastSeen: "Central Park, New York",
     timeSince: "2 hours",
