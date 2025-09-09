@@ -3,6 +3,7 @@ import { useState, useRef, ChangeEvent, DragEvent } from 'react';
 import { matchFace, type MatchFaceOutput } from '@/ai/flows/face-matching-tool';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, UploadCloud, Users, Percent, X } from 'lucide-react';
 import Image from 'next/image';
