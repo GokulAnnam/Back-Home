@@ -28,7 +28,7 @@ const mockAlerts: Alert[] = [
     status: "Missing",
     imageUrl: "https://images.unsplash.com/photo-1507146426996-ef05306b995a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXQlMjBkb2d8ZW58MHx8fHwxNzU3NDI1ODA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "golden retriever",
-    lastSeen: "Downtown, Los Angeles",
+    lastSeen: "MVP Colony, Visakhapatnam",
     timeSince: "1 day",
   },
     {
