@@ -106,12 +106,13 @@ export default function AlertDetailsPage({ params }: { params: { id: string } })
                         </div>
                     </div>
                     <div className="relative w-full h-48 rounded-lg bg-muted overflow-hidden mt-3">
-                         <iframe
-                            className="w-full h-full border-0"
-                            loading="lazy"
-                            allowFullScreen
-                            src={`https://www.google.com/maps/embed/v1/view?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&center=40.7128,-74.0060&zoom=14`}>
-                        </iframe>
+                         <Image
+                            src="https://images.unsplash.com/photo-1648194032362-7478955f1364?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z29vZ2xlJTIwbWFwcyUyMHZpZXd8ZW58MHx8fHwxNzU3NDM0Mzc2fDA&ixlib=rb-4.1.0&q=80&w=1080"
+                            alt="Map of last known location"
+                            fill
+                            className="object-cover"
+                            data-ai-hint="map view"
+                        />
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                             <MapPin className="w-8 h-8 text-destructive drop-shadow-lg" />
                         </div>
