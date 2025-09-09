@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ShieldHeart } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import Link from 'next/link';
 import { useState } from "react";
 import { useRouter } from 'next/navigation';
@@ -30,7 +30,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm shadow-xl">
         <CardHeader className="text-center">
           <div className="flex justify-center mb-4">
-            <ShieldHeart className="w-16 h-16 text-primary" />
+            <ShieldCheck className="w-16 h-16 text-primary" />
           </div>
           <CardTitle className="text-2xl font-headline">Back Home</CardTitle>
           <CardDescription>
