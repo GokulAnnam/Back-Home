@@ -27,7 +27,7 @@ const reportFormSchema = z.object({
   lastSeenLat: z.number(),
   lastSeenLng: z.number(),
   description: z.string().max(500, "Description is too long.").optional(),
-  photo: z.instanceof(File).refine(file => file.size > 0, "A photo is required."),
+  photo: z.instanceof(File).refine(file => file.size > 0, "A photo is required.").optional(),
 })
 
 export default function ReportPage() {
@@ -42,19 +42,22 @@ export default function ReportPage() {
             lastSeenLat: 40.7128,
             lastSeenLng: -74.0060,
             description: "",
+            photo: undefined,
         },
     })
     
     const photoFile = form.watch('photo');
 
     useEffect(() => {
-        if (photoFile) {
+        if (photoFile && photoFile.size > 0) {
             const url = URL.createObjectURL(photoFile);
             setPhotoUrl(url);
             
+            // Cleanup function to revoke the object URL
             return () => URL.revokeObjectURL(url);
+        } else {
+            setPhotoUrl(null);
         }
-        setPhotoUrl(null);
     }, [photoFile]);
 
 
