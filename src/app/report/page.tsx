@@ -50,17 +50,19 @@ export default function ReportPage() {
     const photoFile = form.watch('photo');
 
     useEffect(() => {
-      let objectUrl: string | null = null;
-      if (photoFile && photoFile.size > 0) {
-        objectUrl = URL.createObjectURL(photoFile);
-        setPhotoUrl(objectUrl);
-      }
-  
-      return () => {
-        if (objectUrl) {
-          URL.revokeObjectURL(objectUrl);
+        let objectUrl: string | null = null;
+        if (photoFile && photoFile.size > 0) {
+            objectUrl = URL.createObjectURL(photoFile);
+            setPhotoUrl(objectUrl);
+        } else {
+            setPhotoUrl(null);
         }
-      };
+
+        return () => {
+            if (objectUrl) {
+                URL.revokeObjectURL(objectUrl);
+            }
+        };
     }, [photoFile]);
 
 
