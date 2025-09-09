@@ -51,7 +51,7 @@ export default function ReportPage() {
 
     useEffect(() => {
         let objectUrl: string | undefined;
-        if (photoFile && photoFile.size > 0) {
+        if (photoFile && photoFile instanceof File) {
             objectUrl = URL.createObjectURL(photoFile);
             setPhotoUrl(objectUrl);
         } else {
@@ -181,7 +181,7 @@ export default function ReportPage() {
                             <CardContent className="p-2 space-y-2">
                                 <div className="relative w-full h-48 rounded-lg bg-muted overflow-hidden">
                                      <Image 
-                                        src="https://picsum.photos/600/400?random=map"
+                                        src="https://picsum.photos/600/400"
                                         alt="Satellite map view"
                                         fill
                                         className="object-cover"
