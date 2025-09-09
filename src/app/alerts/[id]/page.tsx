@@ -11,7 +11,7 @@ import type { Alert } from '@/components/AlertCard';
 const mockAlerts: Alert[] = [
   {
     id: "1",
-    name: "John Doe",
+    name: "Ramu",
     age: 34,
     type: "Person",
     status: "Missing",
