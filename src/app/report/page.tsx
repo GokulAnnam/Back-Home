@@ -40,6 +40,8 @@ export default function ReportPage() {
         resolver: zodResolver(reportFormSchema),
         defaultValues: {
             name: "",
+            age: undefined,
+            type: undefined,
             lastSeenLat: 40.7128,
             lastSeenLng: -74.0060,
             description: "",
@@ -146,7 +148,7 @@ export default function ReportPage() {
                                 <FormItem>
                                     <FormLabel>Age</FormLabel>
                                     <FormControl>
-                                        <Input type="number" placeholder="e.g., 7" {...field} />
+                                        <Input type="number" placeholder="e.g., 7" {...field} value={field.value ?? ''} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
