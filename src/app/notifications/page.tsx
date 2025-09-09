@@ -31,7 +31,7 @@ const notifications: Notification[] = [
   {
     id: '3',
     type: 'general',
-    title: 'Welcome to Guardian Angel!',
+    title: 'Welcome to Back Home!',
     description: 'Thank you for joining our community of volunteers.',
     time: '1d ago',
     read: true,

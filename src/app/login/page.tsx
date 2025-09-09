@@ -17,7 +17,7 @@ export default function LoginPage() {
           <div className="flex justify-center mb-4">
             <ShieldHeart className="w-16 h-16 text-primary" />
           </div>
-          <CardTitle className="text-2xl font-headline">Guardian Angel</CardTitle>
+          <CardTitle className="text-2xl font-headline">Back Home</CardTitle>
           <CardDescription>
             {otpSent ? "Enter the OTP sent to your phone" : "Sign in to join the community"}
           </CardDescription>

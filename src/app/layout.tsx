@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { AppShell } from '@/components/AppShell';
 
 export const metadata: Metadata = {
-  title: 'Guardian Angel',
+  title: 'Back Home',
   description: 'A community-driven platform to help find missing people and pets.',
 };
 

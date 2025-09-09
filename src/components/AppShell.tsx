@@ -38,7 +38,7 @@ export const AppShell: FC<{ children: ReactNode }> = ({ children }) => {
     <div className="bg-neutral-200 dark:bg-neutral-900 min-h-screen flex justify-center">
       <div className="w-full max-w-md bg-background dark:bg-card flex flex-col relative shadow-2xl">
         <header className="sticky top-0 z-10 bg-background/80 dark:bg-card/80 backdrop-blur-sm flex items-center justify-between p-4 border-b">
-          <h1 className="text-xl font-bold font-headline text-primary">Guardian Angel</h1>
+          <h1 className="text-xl font-bold font-headline text-primary">Back Home</h1>
           <Button variant="ghost" size="icon" asChild>
             <Link href="/notifications">
                 <Bell className="h-6 w-6 text-muted-foreground" />
