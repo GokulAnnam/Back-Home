@@ -1,14 +1,29 @@
+
 'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ShieldHeart } from "lucide-react";
 import Link from 'next/link';
 import { useState } from "react";
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
-  const [otpSent, setOtpSent] = useState(false);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [termsAccepted, setTermsAccepted] = useState(false);
+  const router = useRouter();
+
+  const isSignInDisabled = !name || !termsAccepted;
+
+  const handleSignIn = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isSignInDisabled) {
+      router.push('/');
+    }
+  };
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center p-4">
@@ -19,37 +34,37 @@ export default function LoginPage() {
           </div>
           <CardTitle className="text-2xl font-headline">Back Home</CardTitle>
           <CardDescription>
-            {otpSent ? "Enter the OTP sent to your phone" : "Sign in to join the community"}
+            Sign in to join the community
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4">
-            {!otpSent ? (
-              <div className="space-y-2">
-                <Label htmlFor="phone">Phone Number</Label>
-                <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" required />
-              </div>
-            ) : (
-              <div className="space-y-2">
-                <Label htmlFor="otp">One-Time Password</Label>
-                <Input id="otp" type="text" inputMode="numeric" placeholder="Enter 6-digit OTP" required />
-              </div>
-            )}
+          <form onSubmit={handleSignIn} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Full Name</Label>
+              <Input id="name" type="text" placeholder="John Doe" required value={name} onChange={(e) => setName(e.target.value)} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="phone">Phone Number</Label>
+              <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" required value={phone} onChange={(e) => setPhone(e.target.value)} />
+            </div>
+            <div className="flex items-center space-x-2">
+              <Checkbox id="terms" checked={termsAccepted} onCheckedChange={(checked) => setTermsAccepted(checked as boolean)} />
+              <label
+                htmlFor="terms"
+                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              >
+                I agree to the Terms and Conditions
+              </label>
+            </div>
             
-            {otpSent ? (
-                <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
-                    <Link href="/">Verify & Login</Link>
-                </Button>
-            ) : (
-                <Button type="button" onClick={() => setOtpSent(true)} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
-                    Send OTP
-                </Button>
-            )}
+            <Button type="submit" disabled={isSignInDisabled} className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                Sign In
+            </Button>
           </form>
         </CardContent>
         <CardFooter className="flex flex-col items-center justify-center text-center">
             <p className="text-xs text-muted-foreground">
-                By continuing, you agree to our Terms of Service.
+                Your privacy is important to us.
             </p>
         </CardFooter>
       </Card>
