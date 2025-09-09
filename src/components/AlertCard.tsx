@@ -3,7 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription }
 import { Badge } from './ui/badge';
 import { MapPin } from 'lucide-react';
 import { Button } from './ui/button';
-import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 export type Alert = {
   id: string;
@@ -46,7 +46,9 @@ export const AlertCard = ({ alert }: { alert: Alert }) => (
         </CardContent>
         <CardFooter className="p-4 pt-0 flex justify-between items-center">
             <p className="text-xs text-muted-foreground">{alert.timeSince} ago</p>
-            <Button variant="outline" size="sm">View Details</Button>
+            <Button asChild variant="outline" size="sm">
+                <Link href={`/alerts/${alert.id}`}>View Details</Link>
+            </Button>
         </CardFooter>
     </Card>
 );

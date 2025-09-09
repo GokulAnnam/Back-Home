@@ -1,0 +1,142 @@
+import { ArrowLeft, MapPin, Share2, Phone, Search } from 'lucide-react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import type { Alert } from '@/components/AlertCard';
+
+// This is a temporary mock data store. In a real application, you would fetch this from Firestore.
+const mockAlerts: Alert[] = [
+  {
+    id: "1",
+    name: "John Doe",
+    age: 34,
+    type: "Person",
+    status: "Missing",
+    imageUrl: "https://images.unsplash.com/photo-1615109398623-88346a601842?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW58ZW58MHx8fHwxNzU3MzQ2NTQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageHint: "man portrait",
+    lastSeen: "Central Park, New York",
+    timeSince: "2 hours",
+  },
+  {
+    id: "2",
+    name: "Buddy",
+    age: 5,
+    type: "Pet",
+    status: "Missing",
+    imageUrl: "https://images.unsplash.com/photo-1507146426996-ef05306b995a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXQlMjBkb2d8ZW58MHx8fHwxNzU3NDI1ODA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageHint: "golden retriever",
+    lastSeen: "Downtown, Los Angeles",
+    timeSince: "1 day",
+  },
+    {
+    id: "3",
+    name: "Jane Smith",
+    age: 28,
+    type: "Person",
+    status: "Missing",
+    imageUrl: "https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBtYW58ZW58MHx8fHwxNzU3NDI1OTYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    imageHint: "woman portrait",
+    lastSeen: "Near Golden Gate Bridge",
+    timeSince: "5 hours",
+  },
+];
+
+
+export default function AlertDetailsPage({ params }: { params: { id: string } }) {
+    const alert = mockAlerts.find(a => a.id === params.id);
+
+    if (!alert) {
+        return (
+            <div className="flex flex-col items-center justify-center h-full text-center">
+                <h2 className="text-2xl font-bold">Alert not found</h2>
+                <p className="text-muted-foreground">The alert you are looking for does not exist or has been removed.</p>
+                <Button asChild variant="link" className="mt-4">
+                    <Link href="/">
+                        <ArrowLeft className="mr-2" /> Go back to alerts
+                    </Link>
+                </Button>
+            </div>
+        );
+    }
+
+    return (
+        <div className="space-y-4 pb-16">
+             <Button asChild variant="ghost" className="mb-2 -ml-4">
+                <Link href="/">
+                    <ArrowLeft />
+                    Back to Alerts
+                </Link>
+            </Button>
+            <Card className="overflow-hidden">
+                <CardHeader className="p-0">
+                    <div className="relative w-full h-80">
+                        <Image
+                            src={alert.imageUrl}
+                            alt={`Photo of ${alert.name}`}
+                            fill
+                            className="object-cover object-center"
+                            data-ai-hint={alert.imageHint}
+                        />
+                    </div>
+                </CardHeader>
+                <CardContent className="p-4">
+                    <div className="flex justify-between items-start">
+                        <div>
+                            <CardTitle className="text-2xl font-bold font-headline">{alert.name}</CardTitle>
+                            <CardDescription>Age: {alert.age} &bull; {alert.type}</CardDescription>
+                        </div>
+                        <Badge variant={alert.status === 'Missing' ? 'destructive' : 'default'} className="capitalize text-base">{alert.status}</Badge>
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-lg">Last Known Location</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex items-start gap-3 text-sm">
+                        <MapPin className="w-5 h-5 mt-0.5 text-primary shrink-0" />
+                        <div>
+                            <p className="font-semibold">{alert.lastSeen}</p>
+                            <p className="text-muted-foreground">Reported {alert.timeSince} ago</p>
+                        </div>
+                    </div>
+                    <div className="relative w-full h-48 rounded-lg bg-muted overflow-hidden mt-3">
+                         <Image src={`https://picsum.photos/seed/${alert.id}-map/800/400`} alt="Map of last seen location" layout="fill" objectFit="cover" data-ai-hint="map satellite" />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <MapPin className="w-8 h-8 text-destructive drop-shadow-lg" />
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-lg">Additional Details</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <p className="text-muted-foreground">
+                        No additional details were provided for this alert. Please report any sightings to the authorities.
+                    </p>
+                </CardContent>
+            </Card>
+            
+            <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background/80 backdrop-blur-sm p-3 border-t grid grid-cols-3 gap-2">
+                <Button variant="outline">
+                    <Phone className="mr-2" /> Notify
+                </Button>
+                <Button variant="outline">
+                    <Share2 className="mr-2"/> Share
+                </Button>
+                 <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold">
+                    <Link href="/match">
+                        <Search className="mr-2"/> Report Sighting
+                    </Link>
+                </Button>
+            </div>
+        </div>
+    );
+}
