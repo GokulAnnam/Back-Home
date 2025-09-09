@@ -181,7 +181,7 @@ export default function ReportPage() {
                             <CardContent className="p-2 space-y-2">
                                 <div className="relative w-full h-48 rounded-lg bg-muted overflow-hidden">
                                      <Image 
-                                        src="https://picsum.photos/600/400"
+                                        src="https://images.unsplash.com/photo-1648194032362-7478955f1364?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z29vZ2xlJTIwbWFwcyUyMHZpZXd8ZW58MHx8fHwxNzU3NDM0Mzc2fDA&ixlib=rb-4.1.0&q=80&w=1080"
                                         alt="Satellite map view"
                                         fill
                                         className="object-cover"
