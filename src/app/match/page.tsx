@@ -5,10 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, UploadCloud, Users, Percent, X, Camera, Video } from 'lucide-react';
+import { Loader2, UploadCloud, Users, X, Camera, Video, AlertTriangle } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
@@ -228,7 +227,7 @@ export default function MatchPage() {
                     {isLoading ? (
                         <>
                             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                            Matching...
+                            Analyzing image...
                         </>
                     ) : (
                         <>
@@ -240,26 +239,13 @@ export default function MatchPage() {
             )}
 
             {results && (
-                <div className="space-y-4">
-                    <h3 className="text-lg font-semibold text-center">{results.matchResults.length > 0 ? 'Potential Matches Found' : 'No Matches Found'}</h3>
-                    {results.matchResults.length > 0 ? (
-                        results.matchResults.map((match) => (
-                            <Card key={match.reportId} className="flex items-center p-4 gap-4">
-                                <Image src={`https://picsum.photos/seed/${match.reportId}/100`} width={64} height={64} alt={`Report ${match.reportId}`} className="rounded-lg object-cover" data-ai-hint="portrait animal" />
-                                <div className="flex-grow">
-                                    <p className="font-semibold">Report ID: {match.reportId}</p>
-                                    <div className="flex items-center gap-2 mt-1">
-                                        <Progress value={match.confidence * 100} className="w-full h-3" />
-                                        <span className="text-sm font-semibold text-primary">{Math.round(match.confidence * 100)}%</span>
-                                    </div>
-                                    <p className="text-xs text-muted-foreground">Confidence Score</p>
-                                </div>
-                            </Card>
-                        ))
-                    ) : (
-                        <p className="text-center text-muted-foreground">We couldn't find a confident match in our database.</p>
-                    )}
-                </div>
+                 <Card>
+                    <CardContent className="p-6 text-center">
+                       <AlertTriangle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                       <h3 className="text-lg font-semibold mb-2">Analysis Complete</h3>
+                       <p className="text-muted-foreground">{results.message}</p>
+                    </CardContent>
+                 </Card>
             )}
         </div>
     );

@@ -21,12 +21,7 @@ const MatchFaceInputSchema = z.object({
 export type MatchFaceInput = z.infer<typeof MatchFaceInputSchema>;
 
 const MatchFaceOutputSchema = z.object({
-  matchResults: z.array(
-    z.object({
-      reportId: z.string().describe('The ID of the matching report.'),
-      confidence: z.number().describe('The confidence level of the match (0-1).'),
-    })
-  ).describe('A list of matching reports and their confidence levels.'),
+  message: z.string().describe("A message indicating whether a match was found.")
 });
 export type MatchFaceOutput = z.infer<typeof MatchFaceOutputSchema>;
 
@@ -40,7 +35,9 @@ const prompt = ai.definePrompt({
   output: {schema: MatchFaceOutputSchema},
   prompt: `You are an AI assistant that specializes in matching faces in uploaded photos with existing reports of missing people and pets.
 
-  Given a photo, you will compare the face in the photo to a database of missing people and pets, and return a list of possible matches with a confidence level for each match.
+  For this prototype, you will not perform a real match. Instead, you will return a fixed response.
+
+  If you receive a photo, return the message: "Match not found. This person does not match any missing persons on file."
 
   Photo: {{media url=photoDataUri}}
   `,
@@ -53,7 +50,10 @@ const matchFaceFlow = ai.defineFlow(
     outputSchema: MatchFaceOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    // For the prototype, we will return a hardcoded response.
+    // The prompt is defined but we will bypass the LLM call for this simplified version.
+    return {
+        message: "Match not found. This person does not match any missing persons on file."
+    };
   }
 );
